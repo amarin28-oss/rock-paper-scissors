@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rock Paper Scissors</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+    padding-top:50px;
+}
+
+h1{
+    font-size:40px;
+}
+
+.game-box{
+    background:rgba(255,255,255,0.1);
+    padding:30px;
+    border-radius:15px;
+    width:400px;
+    margin:auto;
+    backdrop-filter: blur(10px);
+}
+
+button{
+    padding:12px 25px;
+    margin:10px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.rock{background:#ff6b6b;color:white;}
+.paper{background:#4ecdc4;color:white;}
+.scissors{background:#ffe66d;color:black;}
+
+.restart{
+    background:#6c5ce7;
+    color:white;
+}
+
+.stats{
+    margin-top:15px;
+    font-size:18px;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✊ Rock Paper Scissors ✋</h1>
+
+<div class="game-box">
+
+<p>Choose your move:</p>
+
+<button class="rock" onclick="play('rock')">Rock</button>
+<button class="paper" onclick="play('paper')">Paper</button>
+<button class="scissors" onclick="play('scissors')">Scissors</button>
+
+<div id="result"></div>
+
+<div class="stats">
+<p>Score: <span id="score">0</span></p>
+<p>Lives: <span id="lives">3</span></p>
+<p>High Score: <span id="highscore">0</span></p>
+</div>
+
+<button class="restart" onclick="restart()">Restart Game</button>
+
+</div>
+
+<script>
+
+let lives = 3
+let score = 0
+let highscore = 0
+
+const options = ["rock","paper","scissors"]
+
+function play(choice){
+
+if(lives <= 0){
+document.getElementById("result").innerText = "Game Over! Restart to play again."
+return
+}
+
+const computer = options[Math.floor(Math.random()*3)]
+
+let result = ""
+
+if(choice === computer){
+result = "Tie! Computer chose " + computer
+}
+
+else if(
+(choice==="rock" && computer==="scissors") ||
+(choice==="paper" && computer==="rock") ||
+(choice==="scissors" && computer==="paper")
+){
+score++
+result = "You win! Computer chose " + computer
+}
+
+else{
+lives--
+result = "You lose! Computer chose " + computer
+}
+
+if(score > highscore){
+highscore = score
+}
+
+document.getElementById("score").innerText = score
+document.getElementById("lives").innerText = lives
+document.getElementById("highscore").innerText = highscore
+document.getElementById("result").innerText = result
+
+if(lives <= 0){
+document.getElementById("result").innerText += " | GAME OVER"
+}
+
+}
+
+function restart(){
+score = 0
+lives = 3
+document.getElementById("score").innerText = score
+document.getElementById("lives").innerText = lives
+document.getElementById("result").innerText = "Game restarted!"
+}
+
+</script>
+
+</body>
+</html>
